@@ -1,4 +1,4 @@
-const SUPABASE_URL = "https://monster-prog-ui.github.io/petrozavodsk-rp/#forum";
+const SUPABASE_URL = "https://njabrdmubcsetidcukfs.supabase.co/rest/v1/";
 const SUPABASE_KEY = "sb_publishable_wjPCFVaekKvVy4km1Ju0zw_lsVWx_2p";
 
 const supabase = window.supabase.createClient(
