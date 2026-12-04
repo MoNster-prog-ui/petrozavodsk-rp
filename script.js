@@ -1,5 +1,5 @@
-const SUPABASE_URL = https://njabrdmubcsetidcukfs.supabase.co/rest/v1/;
-const SUPABASE_KEY = sb_publishable_wjPCFVaekKvVy4km1Ju0zw_lsVWx_2p;
+const SUPABASE_URL = "https://njabrdmubcsetidcukfs.supabase.co";
+const SUPABASE_KEY = "sb_publishable_wjPCFVaekKvVy4km1Ju0zw_lsVWx_2p";
 
 const supabase = window.supabase.createClient(
   SUPABASE_URL,
@@ -30,16 +30,14 @@ async function checkLogin() {
   const { data, error } = await supabase.auth.getSession();
 
   if (error) {
-    loginNotice.textContent = "Не удалось проверить авторизацию.";
+    loginNotice.textContent = "Ошибка проверки авторизации: " + error.message;
     return;
   }
 
   if (data.session) {
     loginNotice.textContent =
       "Вы вошли через Discord: " +
-      (data.session.user.user_metadata.full_name ||
-       data.session.user.email ||
-       "Игрок");
+      (data.session.user.user_metadata.full_name || "Игрок");
     loginBtn.textContent = "Вы авторизованы";
     loginBtn.disabled = true;
   }
